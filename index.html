@@ -59,12 +59,13 @@
 <section class="about">
   <p>I work on query optimization, database systems and machine learning systems. My research asks how the machinery of query processing, such as cost models, predicate ordering and plan search, can be applied to ML and LLM workloads so that they cost less to run.</p>
   <p>I am a Hasso Plattner Institute research fellow. In summer 2026 I was a student researcher on the systems research team at Google, working on agentic code generation for databases. Before UC Irvine I was a research associate at the Indian Institute of Science and a research intern at Lehigh University.</p>
-  <p>I am on the job market for full-time research scientist and applied scientist positions. The best way to reach me is by <a href="mailto:acolaco@uci.edu">email</a>.</p>
+  <p>I am on both the academic and industry job markets: faculty and postdoctoral positions, and full-time research scientist and applied scientist roles. The best way to reach me is by <a href="mailto:acolaco@uci.edu">email</a>.</p>
 </section>
 
 <section aria-labelledby="news-h">
   <h2 id="news-h">News</h2>
   <dl class="news">
+    <dt>Dec 2026</dt><dd><a href="#p-farsight">Farsight</a>, a database-native framework for LLM-backed query processing, was accepted at SIGMOD 2027.</dd>
     <dt>Oct 2026</dt><dd>The extended version of <a href="#p-salus">SALUS</a> (SIGMOD 2027) and a new preprint, <a href="#p-octopus">OCTOPUS</a>, are on arXiv.</dd>
     <dt>Jul 2026</dt><dd>Posted <a href="#p-memory">a rate-distortion view of memory compaction</a> for LLMs and agents, with a benchmark, <a href="https://ashwincolaco.github.io/compact-bench/">COMPACT-Bench</a>.</dd>
     <dt>Jun 2026</dt><dd>Started as a student researcher at Google systems research in Sunnyvale, through September.</dd>
@@ -74,7 +75,7 @@
 
 <section aria-labelledby="pub-h">
   <h2 id="pub-h">Publications</h2>
-  <p class="key">Accepted papers first, then preprints and submissions. My name is in bold. Color marks the area: <span class="tagc data">data systems</span> <span class="tagc ml">ML and LLM systems</span></p>
+  <p class="key">Accepted papers first, then preprints; within each, papers I led come first. My name is in bold. Color marks the area: <span class="tagc data">data systems</span> <span class="tagc ml">ML and LLM systems</span></p>
 
   <ol class="pubs">
 
@@ -136,6 +137,21 @@
       </div>
     </li>
 
+    <li id="p-farsight" class="reveal" data-area="data">
+      <div class="thumb" aria-hidden="true">
+        <svg viewBox="0 0 160 100"><g fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M80 22L50 54M80 22L110 54M50 54L34 82M50 54L66 82"/>
+          <circle cx="80" cy="22" r="8"/><circle cx="50" cy="54" r="8"/><circle cx="34" cy="82" r="6"/><circle cx="66" cy="82" r="6"/>
+          <rect x="98" y="44" width="24" height="20" fill="var(--area)" stroke="var(--area)"/></g>
+          <text x="110" y="58" text-anchor="middle" font-size="8" fill="var(--paper)">llm</text></svg>
+      </div>
+      <div>
+        <p class="ptitle">Farsight: a database-native framework for LLM-backed query processing</p>
+        <p class="auth"><b>Ashwin Colaco</b>, S. Pandey, V. Chakraborty, Sharad Mehrotra</p>
+        <p class="venue">ACM SIGMOD, 2027</p>
+      </div>
+    </li>
+
     <li id="p-salus" class="reveal" data-area="data">
       <div class="thumb" aria-hidden="true">
         <svg viewBox="0 0 160 100"><g fill="none" stroke="currentColor" stroke-width="1.5">
@@ -150,22 +166,6 @@
         <p class="venue">ACM SIGMOD, 2027</p>
         <p class="tldr">Finds annotation errors in NL-to-SQL benchmarks, which otherwise distort reported accuracy and the ranking of systems.</p>
         <p class="plinks"><a href="https://arxiv.org/abs/2610.05540" rel="noopener">arXiv</a><a href="https://doi.org/10.1145/3856369" rel="noopener">DOI</a></p>
-      </div>
-    </li>
-
-    <li id="p-octopus" class="reveal" data-area="data">
-      <div class="thumb" aria-hidden="true">
-        <svg viewBox="0 0 160 100"><g fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M80 50L36 24M80 50L40 76M80 50L128 22M80 50L124 78M80 50L80 14"/>
-          <circle cx="36" cy="24" r="5"/><circle cx="40" cy="76" r="5"/><circle cx="128" cy="22" r="5"/><circle cx="124" cy="78" r="5"/><circle cx="80" cy="14" r="5"/>
-          <circle cx="80" cy="50" r="9" fill="var(--area)" stroke="var(--area)"/></g></svg>
-      </div>
-      <div>
-        <p class="ptitle"><a href="https://arxiv.org/abs/2610.32586" rel="noopener">OCTOPUS: towards a tag model for cross-query reuse in semantic query processing</a></p>
-        <p class="auth">GuangXue Zhang, Nada Lahjouji, Yiming Lin, <b>Ashwin Colaco</b>, Sharad Mehrotra</p>
-        <p class="venue">Preprint, 2026</p>
-        <p class="tldr">Semantic query systems discard what the model judged once a query ends. A tag model keeps those judgments so later queries can reuse them.</p>
-        <p class="plinks"><a href="https://arxiv.org/abs/2610.32586" rel="noopener">arXiv</a></p>
       </div>
     </li>
 
@@ -201,18 +201,19 @@
       </div>
     </li>
 
-    <li id="p-farsight" class="reveal" data-area="data">
+    <li id="p-octopus" class="reveal" data-area="data">
       <div class="thumb" aria-hidden="true">
         <svg viewBox="0 0 160 100"><g fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M80 22L50 54M80 22L110 54M50 54L34 82M50 54L66 82"/>
-          <circle cx="80" cy="22" r="8"/><circle cx="50" cy="54" r="8"/><circle cx="34" cy="82" r="6"/><circle cx="66" cy="82" r="6"/>
-          <rect x="98" y="44" width="24" height="20" fill="var(--area)" stroke="var(--area)"/></g>
-          <text x="110" y="58" text-anchor="middle" font-size="8" fill="var(--paper)">llm</text></svg>
+          <path d="M80 50L36 24M80 50L40 76M80 50L128 22M80 50L124 78M80 50L80 14"/>
+          <circle cx="36" cy="24" r="5"/><circle cx="40" cy="76" r="5"/><circle cx="128" cy="22" r="5"/><circle cx="124" cy="78" r="5"/><circle cx="80" cy="14" r="5"/>
+          <circle cx="80" cy="50" r="9" fill="var(--area)" stroke="var(--area)"/></g></svg>
       </div>
       <div>
-        <p class="ptitle">Farsight: a database-native framework for LLM-backed query processing</p>
-        <p class="auth"><b>Ashwin Colaco</b>, S. Pandey, V. Chakraborty, Sharad Mehrotra</p>
-        <p class="venue">In submission</p>
+        <p class="ptitle"><a href="https://arxiv.org/abs/2610.32586" rel="noopener">OCTOPUS: towards a tag model for cross-query reuse in semantic query processing</a></p>
+        <p class="auth">GuangXue Zhang, Nada Lahjouji, Yiming Lin, <b>Ashwin Colaco</b>, Sharad Mehrotra</p>
+        <p class="venue">Preprint, 2026</p>
+        <p class="tldr">Semantic query systems discard what the model judged once a query ends. A tag model keeps those judgments so later queries can reuse them.</p>
+        <p class="plinks"><a href="https://arxiv.org/abs/2610.32586" rel="noopener">arXiv</a></p>
       </div>
     </li>
 
@@ -220,9 +221,9 @@
 
   <h3>Earlier work</h3>
   <ul class="older">
+    <li><b>A. G. Cola&ccedil;o</b>, K. G. Nagananda, R. S. Blum, H. F. Korth. Blockchain-based sensor data validation for security in the future electric grid. <i>IEEE ISGT</i>, 2020. <a href="https://doi.org/10.1109/ISGT45199.2020.9087676" rel="noopener">DOI</a></li>
     <li>R. Doreswamy, <b>A. G. Colaco</b>, V. Sevani, P. Patil, H. Tyagi. Rate adaptation for low latency real-time video streaming. <i>IEEE NCC</i>, 2023. <a href="https://doi.org/10.1109/NCC56989.2023.10067883" rel="noopener">DOI</a></li>
     <li>A. Joglekar et al. Tele-driving an electric vehicle over a private LTE network. <i>IEEE COMSNETS</i>, 2022. <a href="https://doi.org/10.1109/COMSNETS53615.2022.9668498" rel="noopener">DOI</a></li>
-    <li><b>A. G. Cola&ccedil;o</b>, K. G. Nagananda, R. S. Blum, H. F. Korth. Blockchain-based sensor data validation for security in the future electric grid. <i>IEEE ISGT</i>, 2020. <a href="https://doi.org/10.1109/ISGT45199.2020.9087676" rel="noopener">DOI</a></li>
   </ul>
 </section>
 
