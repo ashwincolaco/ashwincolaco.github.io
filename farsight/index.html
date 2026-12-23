@@ -25,123 +25,145 @@
 <meta name="citation_pdf_url" content="https://ashwincolaco.github.io/farsight/farsight.pdf">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="farsight.css">
+<noscript><style>#demo, #probe .tabs, #ptab, #psay, .pixels canvas, #groups, .chart, #copy, .top a[href="#demo"] { display: none; } .build:not(.even) { grid-template-columns: 1fr; }</style></noscript>
 </head>
 <body>
-<main>
 
-<p class="home"><a href="../">Ashwin Gerard Colaco</a></p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phones" viewBox="0 0 48 48"><path d="M9 30v-6a15 15 0 0 1 30 0v6" fill="none" stroke="currentColor" stroke-width="3.5"/><rect x="5" y="27" width="9" height="14" rx="3.5" fill="currentColor"/><rect x="34" y="27" width="9" height="14" rx="3.5" fill="currentColor"/><path d="M25 3l-4 6 6 2-4 7" fill="none" stroke="var(--fill)" stroke-width="3"/></symbol>
+  <symbol id="i-mug" viewBox="0 0 48 48"><path d="M9 13h24v21a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6z" fill="currentColor"/><path d="M33 19h4a5 5 0 0 1 0 12h-4" fill="none" stroke="currentColor" stroke-width="3.5"/></symbol>
+  <symbol id="i-watch" viewBox="0 0 48 48"><path d="M17 4h14l2 10H15zM15 34h18l-2 10H17z" fill="currentColor"/><circle cx="24" cy="24" r="12" fill="var(--card)" stroke="currentColor" stroke-width="3.5"/><path d="M24 17v7l5 3" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 48 48"><path d="M5 15a3 3 0 0 1 3-3h7l3-5h12l3 5h7a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z" fill="currentColor"/><circle cx="24" cy="25" r="8" fill="none" stroke="var(--card)" stroke-width="3"/></symbol>
+</svg>
 
-<header class="paper-head">
-  <h1>Farsight</h1>
-  <p class="sub">A database-native framework for LLM-backed query processing</p>
-  <p class="authors"><a href="../">Ashwin Gerard Colaco</a>, Sarvesh Pandey, Vishal Chakraborty, Sharad Mehrotra</p>
-  <p class="affil">University of California, Irvine<br>SIGMOD 2027, <i>Proceedings of the ACM on Management of Data</i> 5(1), Article 24</p>
-  <p class="links">
-    <a href="farsight.pdf">Paper with appendix (PDF)</a>
-    <a href="https://github.com/ashwincolaco/farsight_eval" rel="noopener">Code</a>
-    <a href="#cite">Cite</a>
-  </p>
+<nav class="top" aria-label="Page">
+  <a class="brand" href="#top"><i></i>Farsight</a>
+  <div><a href="#demo">Demo</a><a href="#results">Results</a><a href="#probe">The probe</a><a href="#cite">Cite</a></div>
+</nav>
+
+<main id="top">
+
+<header class="hero wrap">
+  <div class="intro">
+    <p class="venue">SIGMOD 2027</p>
+    <h1>A database&#8209;native framework for LLM&#8209;backed query processing</h1>
+    <p class="authors"><a href="../">Ashwin Gerard Colaco</a>, Sarvesh Pandey, Vishal Chakraborty, Sharad Mehrotra</p>
+    <p class="affil">University of California, Irvine</p>
+    <p class="pitch">Ask in plain SQL about things only a model can see. <b>Farsight</b> calls the model only for the cells that can still change the answer.</p>
+    <p class="links"><a class="main" href="farsight.pdf">Paper</a><a href="https://github.com/ashwincolaco/farsight_eval" rel="noopener">Code</a><a href="#cite">BibTeX</a></p>
+  </div>
+
+  <div class="card" id="hero" data-f="3">
+    <p class="ask">Which products over $100 <b>look defective</b> and <b>drew a complaint</b>?</p>
+    <div class="pair">
+      <div class="tbl" role="table" aria-label="Products">
+        <div class="hd" role="row"><span role="columnheader">Product</span><span class="v" role="columnheader">Defective?</span></div>
+        <div class="rw" role="row" data-hit><span role="cell"><svg><use href="#i-phones"/></svg><b>P1</b> $250</span><span role="cell" class="c yes" data-s="|need|yes:Yes|yes:Yes">Yes</span></div>
+        <div class="rw" role="row"><span role="cell"><svg><use href="#i-mug"/></svg><b>P2</b> $80</span><span role="cell" class="c out" data-s="|out:under $100|out:under $100|out:under $100">under $100</span></div>
+        <div class="rw" role="row"><span role="cell"><svg><use href="#i-watch"/></svg><b>P3</b> $300</span><span role="cell" class="c no" data-s="|need|no:No|no:No">No</span></div>
+        <div class="rw" role="row"><span role="cell"><svg><use href="#i-camera"/></svg><b>P4</b> $400</span><span role="cell" class="c out" data-s="|out:no reviews|out:no reviews|out:no reviews">no reviews</span></div>
+      </div>
+      <div class="tbl" role="table" aria-label="Reviews">
+        <div class="hd" role="row"><span role="columnheader">Review</span><span class="v" role="columnheader">Complaint?</span></div>
+        <div class="rw" role="row" data-hit><span role="cell"><b>P1</b> &ldquo;Band cracked on day two&rdquo;</span><span role="cell" class="c yes" data-s="|need|need|yes:Yes">Yes</span></div>
+        <div class="rw" role="row"><span role="cell"><b>P3</b> &ldquo;Keeps perfect time&rdquo;</span><span role="cell" class="c out" data-s="|need|out:P3 is out|out:P3 is out">P3 is out</span></div>
+        <div class="rw" role="row"><span role="cell"><b>P2</b> &ldquo;Handle came off&rdquo;</span><span role="cell" class="c out" data-s="|out:P2 is out|out:P2 is out|out:P2 is out">P2 is out</span></div>
+        <div class="rw" role="row"><span role="cell"><b>P3</b> &ldquo;Battery died early&rdquo;</span><span role="cell" class="c out" data-s="|need|out:P3 is out|out:P3 is out">P3 is out</span></div>
+      </div>
+    </div>
+    <div class="meter"><span>Model calls</span><span class="pips" id="pips" aria-hidden="true"></span><b id="calls">3 of 8</b></div>
+    <p class="say" id="say" aria-live="polite">The answer is <b>P1</b>. Five cells were never sent to a model.</p>
+    <div class="dots" id="dots"></div>
+  </div>
 </header>
 
-<section class="lead">
-  <p>Which pricey products look defective in their photo and also drew a complaint? A database can check the price. The other two tests need a model to look at an image and read a review, and those model calls are nearly all of the cost.</p>
-  <p>In Farsight, what the model would say is a <b>virtual column</b>: an ordinary column whose cells start empty. The question is plain SQL. Before each round of model calls, Farsight runs a second SQL query, the <b>probe</b>, that returns only the empty cells that can still change the answer. When the probe comes back empty, the database answers the question. As long as the model&rsquo;s outputs stay within the values declared for each column, the answer is the same as if it had filled every cell the query touches.</p>
-</section>
-
-<section aria-labelledby="demo-h">
-  <h2 id="demo-h">Eight cells, three model calls</h2>
-  <div class="demo" id="demo">
-    <pre class="sql"><code>SELECT P.PID
-FROM PRODUCTS P
-JOIN REVIEWS R ON P.PID = R.PID
-WHERE P.PRICE &gt; 100
-  AND P.<span class="v">DEFECTIVE</span> = 'Yes'
-  AND R.<span class="v">COMPLAINT</span> = 'Yes'</code></pre>
-
-    <div class="steps" role="group" aria-label="Steps of the run" hidden>
-      <button type="button" data-step="0">1. Probe</button>
-      <button type="button" data-step="1">2. Two image calls</button>
-      <button type="button" data-step="2">3. One review call</button>
+<section id="demo">
+  <div class="wrap">
+    <h2>Same question, two ways to run it</h2>
+    <p class="note">Each square is one possible model call. Pick a kind of question and watch both sides run.</p>
+    <div class="tabs" id="kinds" role="group" aria-label="Kind of question"></div>
+    <div class="card q"><p id="q"></p><button type="button" id="shuffle">New data</button></div>
+    <div class="duel">
+      <div class="card"><h3>Fill every cell<b id="na">0</b></h3><div class="field" id="fa"></div><p class="end" id="ea"></p></div>
+      <div class="card us"><h3>Farsight<b id="nb">0</b></h3><div class="field" id="fb"></div><p class="end" id="eb"></p></div>
     </div>
-    <p class="say" id="say" aria-live="polite">Three cells were filled. Every other cell was ruled out for the reason it shows, and the answer is P1.</p>
-
-    <div class="tables">
-      <table>
-        <caption>PRODUCTS</caption>
-        <thead><tr><th scope="col">PID</th><th scope="col">PRICE</th><th scope="col" class="v">DEFECTIVE</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">P1</th><td>250</td><td class="c on" data-s="need:needed|on:Yes|on:Yes">Yes</td></tr>
-          <tr><th scope="row">P2</th><td>80</td><td class="c out" data-s="out:price too low|out:price too low|out:price too low">price too low</td></tr>
-          <tr><th scope="row">P3</th><td>300</td><td class="c on" data-s="need:needed|on:No|on:No">No</td></tr>
-          <tr><th scope="row">P4</th><td>400</td><td class="c out" data-s="out:no reviews|out:no reviews|out:no reviews">no reviews</td></tr>
-        </tbody>
-      </table>
-      <table>
-        <caption>REVIEWS</caption>
-        <thead><tr><th scope="col">RID</th><th scope="col">PID</th><th scope="col" class="v">COMPLAINT</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">R1</th><td>P1</td><td class="c on" data-s="need:needed|need:needed|on:Yes">Yes</td></tr>
-          <tr><th scope="row">R2</th><td>P3</td><td class="c out" data-s="need:needed|out:P3 not defective|out:P3 not defective">P3 not defective</td></tr>
-          <tr><th scope="row">R3</th><td>P2</td><td class="c out" data-s="out:P2 too cheap|out:P2 too cheap|out:P2 too cheap">P2 too cheap</td></tr>
-          <tr><th scope="row">R4</th><td>P3</td><td class="c out" data-s="need:needed|out:P3 not defective|out:P3 not defective">P3 not defective</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <details>
-      <summary>The probe for COMPLAINT, as Farsight writes it</summary>
-      <pre class="sql"><code>SELECT R.RID
-FROM REVIEWS R
-WHERE COALESCE(R.COMPLAINT__m, 0) = 0        -- not computed yet
-  AND EXISTS (
-    SELECT 1 FROM PRODUCTS P
-    WHERE R.PID = P.PID
-      AND P.PRICE &gt; 100
-      AND (COALESCE(P.DEFECTIVE__m, 0) = 0   -- could still be 'Yes'
-           OR P.DEFECTIVE = 'Yes'))</code></pre>
-      <p>Table aliases are shortened and comments added. The column <code>COMPLAINT__m</code> records which cells have been computed.</p>
-    </details>
+    <ul class="legend"><li><i class="k on"></i>model called</li><li><i class="k skip"></i>never needed</li><li id="lf"><i class="k first"></i>first time an outcome appears</li><li id="lj"><i class="k join"></i>matched by an ordinary join</li></ul>
+    <p class="real" id="real"></p>
   </div>
 </section>
 
-<section aria-labelledby="use-h">
-  <h2 id="use-h">Declare a column, then query it</h2>
-  <pre class="sql"><code>ALTER TABLE PRODUCTS ADD VIRTUAL <span class="v">DEFECTIVE</span>
-  DOMAIN ('Yes','No') ENRICH BY defect_fn;
+<section id="results">
+  <div class="wrap">
+    <h2>192 calls for 361,822 conversations</h2>
+    <div class="pixels">
+      <canvas id="px" width="602" height="602" role="img" aria-label="A square of 361,822 grey pixels, one per conversation, with a small orange block of 192 pixels."></canvas>
+      <div>
+        <p class="ask">What outcomes appear in these flight-booking conversations?</p>
+        <p class="big"><b>361,822</b><span><i class="k grey"></i>conversations, one pixel each</span></p>
+        <p class="big f"><b>192</b><span><i class="k on"></i>read by the model with Farsight</span></p>
+        <p class="note">Once every possible outcome has been seen, no other conversation can add to the list.</p>
+      </div>
+    </div>
 
-SELECT PID FROM PRODUCTS
-WHERE PRICE &gt; 100 AND <span class="v">DEFECTIVE</span> = 'Yes';</code></pre>
-  <p>The function behind a column can call an LLM, a vision model, a trained classifier or an API. Farsight is middleware, so the engine underneath stays unmodified; the prototype runs on DuckDB and SQLite.</p>
-  <p>The probes use the structure of the whole query. A <code>DISTINCT</code> is finished once every possible value has appeared. A group in a <code>HAVING</code> is finished once one cell decides it. A join between two model judgments, such as pairs of reviews with opposite sentiment, becomes one call per review followed by an ordinary join. Filled cells stay in the table, so later queries start from them.</p>
-</section>
-
-<section aria-labelledby="res-h">
-  <h2 id="res-h">Model calls on real workloads</h2>
-  <p>Cells filled by the model on eight of the queries in the paper. &ldquo;Every cell&rdquo; calls the model on each cell or pair the query refers to.</p>
-  <div class="scroll">
-  <table class="res">
-    <thead><tr><th scope="col">Query</th><th scope="col">Every cell</th><th scope="col">Compared system</th><th scope="col">Farsight</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Distinct outcomes of flight-booking dialogues <span>AirDialogue</span></th><td>361,822</td><td>361,822 <span>operator pipeline</span></td><td>192</td></tr>
-      <tr><th scope="row">Publications with a negative top-critic review <span>iPDB SemanticMovies</span></th><td>91,763</td><td>26,839 <span>iPDB</span></td><td>623</td></tr>
-      <tr><th scope="row">Pairs of reviews of one film, matched by sentiment <span>SemBench movie</span></th><td>65,280</td><td>65,536 <span>LOTUS</span></td><td>256</td></tr>
-      <tr><th scope="row">Papers matched to drug reactions <span>BioDEX</span></th><td>62,400</td><td>3,000 <span>LOTUS</span></td><td>150</td></tr>
-      <tr><th scope="row">Products passing eight model-checked conditions <span>SemBench e-commerce</span></th><td>31,952</td><td>6,509 <span>Palimpzest</span></td><td>4,787</td></tr>
-      <tr><th scope="row">Never-smokers with abnormal audio and X-ray <span>SemBench medical</span></th><td>22,224</td><td>3,369 <span>Palimpzest</span></td><td>3,432</td></tr>
-      <tr><th scope="row">Complaints among low-rated reviews <span>Amazon, served LLM</span></th><td>1,500</td><td>190 <span>LOTUS</span></td><td>190</td></tr>
-      <tr><th scope="row">Cities where zebras and impalas were both seen <span>SemBench wildlife</span></th><td>400</td><td>400 <span>Palimpzest</span></td><td>180</td></tr>
-    </tbody>
-  </table>
+    <h2 class="next">Model calls on real workloads</h2>
+    <div class="tabs" id="groups" role="group" aria-label="Kind of query"></div>
+    <div class="card chart">
+      <ul class="legend"><li><i class="d a"></i>every cell</li><li><i class="d r"></i>other system</li><li><i class="d f"></i><b>Farsight</b></li><li class="ax">cells filled, log scale</li></ul>
+      <div id="rows"></div>
+    </div>
+    <p class="fine" id="fine"></p>
+    <noscript><p>The charts need JavaScript. Table 3 of the <a href="farsight.pdf">paper</a> has every number.</p></noscript>
   </div>
-  <p class="key">The operator pipeline is the paper&rsquo;s model of how semantic-operator systems execute a query. Table 3 of the paper has every query.</p>
 </section>
 
-<section aria-labelledby="cite">
-  <h2 id="cite">Cite</h2>
-  <pre class="sql" id="bib"><code>@article{colaco2027farsight,
+<section id="probe">
+  <div class="wrap">
+    <h2>How Farsight knows what to skip</h2>
+    <p class="note">Before each round of calls it asks the database, in SQL, which empty cells still matter. Add one condition at a time.</p>
+    <div class="tabs" id="psteps" role="group" aria-label="Probe conditions"></div>
+    <div class="build">
+      <pre class="card code" id="psql"><code><span>SELECT R.RID FROM REVIEWS R</span>
+<span>WHERE R.<em>COMPLAINT</em> is empty</span>
+<span data-p="1">  AND EXISTS (SELECT 1 FROM PRODUCTS P</span>
+<span data-p="1">              WHERE P.PID = R.PID</span>
+<span data-p="1">              AND P.PRICE &gt; 100</span>
+<span data-p="2">              AND (P.<em>DEFECTIVE</em> is empty</span>
+<span data-p="2">                   OR P.<em>DEFECTIVE</em> = 'Yes')</span><span data-p="1">)</span></code></pre>
+      <div class="card tbl solo" id="ptab">
+        <div class="hd"><span>Review</span><span>Its product</span><span class="v">Complaint?</span></div>
+      </div>
+    </div>
+    <p class="say" id="psay" aria-live="polite"></p>
+    <p class="fine">SQL simplified. The full probe also reads a column that records which cells are filled.</p>
+
+    <h2 class="next">What you write</h2>
+    <div class="build even">
+      <figure><figcaption>Declare the column once</figcaption><pre class="card code"><code>ALTER TABLE PRODUCTS
+  ADD VIRTUAL <em>DEFECTIVE</em>
+  DOMAIN ('Yes','No')
+  ENRICH BY defect_fn;</code></pre></figure>
+      <figure><figcaption>Then use it like any other</figcaption><pre class="card code"><code>SELECT PID
+FROM PRODUCTS
+WHERE PRICE &gt; 100
+  AND <em>DEFECTIVE</em> = 'Yes';</code></pre></figure>
+    </div>
+    <dl class="facts">
+      <div><dt>Fills a cell</dt><dd><span>LLM</span><span>vision model</span><span>classifier</span><span>API</span></dd></div>
+      <div><dt>Runs on</dt><dd><span>DuckDB</span><span>SQLite</span></dd></div>
+      <div><dt>Filled cells</dt><dd><span>stay in the table for the next query</span></dd></div>
+      <div><dt>Answer</dt><dd><span>same as filling every cell the query touches*</span></dd></div>
+    </dl>
+    <p class="fine">* As long as the model&rsquo;s outputs stay within the column&rsquo;s declared domain.</p>
+  </div>
+</section>
+
+<section id="cite">
+  <div class="wrap narrow">
+    <h2>Cite</h2>
+    <div class="bib"><button type="button" id="copy" hidden>Copy</button>
+    <pre class="card code" id="bib"><code>@article{colaco2027farsight,
   author    = {Colaco, Ashwin Gerard and Pandey, Sarvesh and
                Chakraborty, Vishal and Mehrotra, Sharad},
   title     = {Farsight: A Database-Native Framework for
@@ -153,15 +175,12 @@ WHERE PRICE &gt; 100 AND <span class="v">DEFECTIVE</span> = 'Yes';</code></pre>
   year      = {2027},
   month     = feb,
   doi       = {10.1145/3875376}
-}</code></pre>
-  <button type="button" id="copy" hidden>Copy BibTeX</button>
+}</code></pre></div>
+  </div>
 </section>
 
-<footer>
-  <p>Questions: <a href="mailto:acolaco@uci.edu">acolaco@uci.edu</a> &middot; <a href="../#p-farsight">All publications</a></p>
-</footer>
-
 </main>
+<footer><div class="wrap"><a href="farsight.pdf">Paper</a><a href="https://github.com/ashwincolaco/farsight_eval" rel="noopener">Code</a><a href="../">Ashwin Gerard Colaco</a><a href="mailto:acolaco@uci.edu">acolaco@uci.edu</a></div></footer>
 <script src="farsight.js"></script>
 </body>
 </html>
