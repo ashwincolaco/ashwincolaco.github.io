@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farsight: a database-native framework for LLM-backed query processing</title>
+<meta name="description" content="Farsight runs SQL over columns that an LLM fills in, and calls the model only for the cells that can still change the answer. SIGMOD 2027.">
+<link rel="canonical" href="https://ashwincolaco.github.io/farsight/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Farsight: a database-native framework for LLM-backed query processing">
+<meta property="og:description" content="SQL over columns that an LLM fills in, calling the model only for the cells that can still change the answer. SIGMOD 2027.">
+<meta property="og:url" content="https://ashwincolaco.github.io/farsight/">
+<meta property="og:image" content="https://ashwincolaco.github.io/farsight/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="Farsight: A Database-Native Framework for LLM-Backed Query Processing">
+<meta name="citation_author" content="Colaco, Ashwin Gerard">
+<meta name="citation_author" content="Pandey, Sarvesh">
+<meta name="citation_author" content="Chakraborty, Vishal">
+<meta name="citation_author" content="Mehrotra, Sharad">
+<meta name="citation_publication_date" content="2027/02">
+<meta name="citation_journal_title" content="Proceedings of the ACM on Management of Data">
+<meta name="citation_volume" content="5">
+<meta name="citation_issue" content="1">
+<meta name="citation_doi" content="10.1145/3875376">
+<meta name="citation_pdf_url" content="https://ashwincolaco.github.io/farsight/farsight.pdf">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="farsight.css">
+</head>
+<body>
+<main>
+
+<p class="home"><a href="../">Ashwin Gerard Colaco</a></p>
+
+<header class="paper-head">
+  <h1>Farsight</h1>
+  <p class="sub">A database-native framework for LLM-backed query processing</p>
+  <p class="authors"><a href="../">Ashwin Gerard Colaco</a>, Sarvesh Pandey, Vishal Chakraborty, Sharad Mehrotra</p>
+  <p class="affil">University of California, Irvine<br>SIGMOD 2027, <i>Proceedings of the ACM on Management of Data</i> 5(1), Article 24</p>
+  <p class="links">
+    <a href="farsight.pdf">Paper with appendix (PDF)</a>
+    <a href="#cite">Cite</a>
+  </p>
+</header>
+
+<section class="lead">
+  <p>Which pricey products look defective in their photo and also drew a complaint? A database can check the price. The other two tests need a model to look at an image and read a review, and those model calls are nearly all of the cost.</p>
+  <p>In Farsight, what the model would say is a <b>virtual column</b>: an ordinary column whose cells start empty. The question is plain SQL. Before each round of model calls, Farsight runs a second SQL query, the <b>probe</b>, that returns only the empty cells that can still change the answer. When the probe comes back empty, the database answers the question. As long as the model&rsquo;s outputs stay within the values declared for each column, the answer is the same as if it had filled every cell the query touches.</p>
+</section>
+
+<section aria-labelledby="demo-h">
+  <h2 id="demo-h">Eight cells, three model calls</h2>
+  <div class="demo" id="demo">
+    <pre class="sql"><code>SELECT P.PID
+FROM PRODUCTS P
+JOIN REVIEWS R ON P.PID = R.PID
+WHERE P.PRICE &gt; 100
+  AND P.<span class="v">DEFECTIVE</span> = 'Yes'
+  AND R.<span class="v">COMPLAINT</span> = 'Yes'</code></pre>
+
+    <div class="steps" role="group" aria-label="Steps of the run" hidden>
+      <button type="button" data-step="0">1. Probe</button>
+      <button type="button" data-step="1">2. Two image calls</button>
+      <button type="button" data-step="2">3. One review call</button>
+    </div>
+    <p class="say" id="say" aria-live="polite">Three cells were filled. Every other cell was ruled out for the reason it shows, and the answer is P1.</p>
+
+    <div class="tables">
+      <table>
+        <caption>PRODUCTS</caption>
+        <thead><tr><th scope="col">PID</th><th scope="col">PRICE</th><th scope="col" class="v">DEFECTIVE</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">P1</th><td>250</td><td class="c on" data-s="need:needed|on:Yes|on:Yes">Yes</td></tr>
+          <tr><th scope="row">P2</th><td>80</td><td class="c out" data-s="out:price too low|out:price too low|out:price too low">price too low</td></tr>
+          <tr><th scope="row">P3</th><td>300</td><td class="c on" data-s="need:needed|on:No|on:No">No</td></tr>
+          <tr><th scope="row">P4</th><td>400</td><td class="c out" data-s="out:no reviews|out:no reviews|out:no reviews">no reviews</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <caption>REVIEWS</caption>
+        <thead><tr><th scope="col">RID</th><th scope="col">PID</th><th scope="col" class="v">COMPLAINT</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">R1</th><td>P1</td><td class="c on" data-s="need:needed|need:needed|on:Yes">Yes</td></tr>
+          <tr><th scope="row">R2</th><td>P3</td><td class="c out" data-s="need:needed|out:P3 not defective|out:P3 not defective">P3 not defective</td></tr>
+          <tr><th scope="row">R3</th><td>P2</td><td class="c out" data-s="out:P2 too cheap|out:P2 too cheap|out:P2 too cheap">P2 too cheap</td></tr>
+          <tr><th scope="row">R4</th><td>P3</td><td class="c out" data-s="need:needed|out:P3 not defective|out:P3 not defective">P3 not defective</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details>
+      <summary>The probe for COMPLAINT, as Farsight writes it</summary>
+      <pre class="sql"><code>SELECT R.RID
+FROM REVIEWS R
+WHERE COALESCE(R.COMPLAINT__m, 0) = 0        -- not computed yet
+  AND EXISTS (
+    SELECT 1 FROM PRODUCTS P
+    WHERE R.PID = P.PID
+      AND P.PRICE &gt; 100
+      AND (COALESCE(P.DEFECTIVE__m, 0) = 0   -- could still be 'Yes'
+           OR P.DEFECTIVE = 'Yes'))</code></pre>
+      <p>Table aliases are shortened and comments added. The column <code>COMPLAINT__m</code> records which cells have been computed.</p>
+    </details>
+  </div>
+</section>
+
+<section aria-labelledby="use-h">
+  <h2 id="use-h">Declare a column, then query it</h2>
+  <pre class="sql"><code>ALTER TABLE PRODUCTS ADD VIRTUAL <span class="v">DEFECTIVE</span>
+  DOMAIN ('Yes','No') ENRICH BY defect_fn;
+
+SELECT PID FROM PRODUCTS
+WHERE PRICE &gt; 100 AND <span class="v">DEFECTIVE</span> = 'Yes';</code></pre>
+  <p>The function behind a column can call an LLM, a vision model, a trained classifier or an API. Farsight is middleware, so the engine underneath stays unmodified; the prototype runs on DuckDB and SQLite.</p>
+  <p>The probes use the structure of the whole query. A <code>DISTINCT</code> is finished once every possible value has appeared. A group in a <code>HAVING</code> is finished once one cell decides it. A join between two model judgments, such as pairs of reviews with opposite sentiment, becomes one call per review followed by an ordinary join. Filled cells stay in the table, so later queries start from them.</p>
+</section>
+
+<section aria-labelledby="res-h">
+  <h2 id="res-h">Model calls on real workloads</h2>
+  <p>Cells filled by the model on eight of the queries in the paper. &ldquo;Every cell&rdquo; calls the model on each cell or pair the query refers to.</p>
+  <div class="scroll">
+  <table class="res">
+    <thead><tr><th scope="col">Query</th><th scope="col">Every cell</th><th scope="col">Compared system</th><th scope="col">Farsight</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Distinct outcomes of flight-booking dialogues <span>AirDialogue</span></th><td>361,822</td><td>361,822 <span>operator pipeline</span></td><td>192</td></tr>
+      <tr><th scope="row">Publications with a negative top-critic review <span>iPDB SemanticMovies</span></th><td>91,763</td><td>26,839 <span>iPDB</span></td><td>623</td></tr>
+      <tr><th scope="row">Pairs of reviews of one film, matched by sentiment <span>SemBench movie</span></th><td>65,280</td><td>65,536 <span>LOTUS</span></td><td>256</td></tr>
+      <tr><th scope="row">Papers matched to drug reactions <span>BioDEX</span></th><td>62,400</td><td>3,000 <span>LOTUS</span></td><td>150</td></tr>
+      <tr><th scope="row">Products passing eight model-checked conditions <span>SemBench e-commerce</span></th><td>31,952</td><td>6,509 <span>Palimpzest</span></td><td>4,787</td></tr>
+      <tr><th scope="row">Never-smokers with abnormal audio and X-ray <span>SemBench medical</span></th><td>22,224</td><td>3,369 <span>Palimpzest</span></td><td>3,432</td></tr>
+      <tr><th scope="row">Complaints among low-rated reviews <span>Amazon, served LLM</span></th><td>1,500</td><td>190 <span>LOTUS</span></td><td>190</td></tr>
+      <tr><th scope="row">Cities where zebras and impalas were both seen <span>SemBench wildlife</span></th><td>400</td><td>400 <span>Palimpzest</span></td><td>180</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="key">The operator pipeline is the paper&rsquo;s model of how semantic-operator systems execute a query. Table 3 of the paper has every query.</p>
+</section>
+
+<section aria-labelledby="cite">
+  <h2 id="cite">Cite</h2>
+  <pre class="sql" id="bib"><code>@article{colaco2027farsight,
+  author    = {Colaco, Ashwin Gerard and Pandey, Sarvesh and
+               Chakraborty, Vishal and Mehrotra, Sharad},
+  title     = {Farsight: A Database-Native Framework for
+               {LLM}-Backed Query Processing},
+  journal   = {Proceedings of the ACM on Management of Data},
+  volume    = {5},
+  number    = {1},
+  articleno = {24},
+  year      = {2027},
+  month     = feb,
+  doi       = {10.1145/3875376}
+}</code></pre>
+  <button type="button" id="copy" hidden>Copy BibTeX</button>
+</section>
+
+<footer>
+  <p>Questions: <a href="mailto:acolaco@uci.edu">acolaco@uci.edu</a> &middot; <a href="../#p-farsight">All publications</a></p>
+</footer>
+
+</main>
+<script src="farsight.js"></script>
+</body>
+</html>
