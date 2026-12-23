@@ -104,15 +104,7 @@
   var markKind = choices($('kinds'), kinds.map(function (k) { return k.name; }), function (i, user) { kind = i; markKind(i); if (user) run(); });
   markKind(0); $('shuffle').onclick = run; whenSeen($('fb'), run);
 
-  /* 3. One pixel per AirDialogue dialogue: 361,822 grey, 192 filled */
-  (function () {
-    var c = $('px'), x = c.getContext('2d'), im = x.createImageData(602, 602), dark = matchMedia('(prefers-color-scheme: dark)').matches;
-    for (var i = 0; i < 361822; i++) { var v = (dark ? 62 : 196) + rnd(dark ? 46 : 34); im.data.set([v, v - 2, v - 8, 255], i * 4); }
-    for (var r = 0; r < 12; r++) for (var k = 0; k < 16; k++) im.data.set(dark ? [226, 83, 43, 255] : [207, 58, 20, 255], ((295 + r) * 602 + 293 + k) * 4);
-    x.putImageData(im, 0, 0);
-  })();
-
-  /* 4. Table 3 of the paper: [query, workload, every cell, other system, its calls, Farsight] */
+  /* 3. Table 3 of the paper: [query, workload, every cell, other system, its calls, Farsight] */
   var groups = [
     { name: 'Stops early', rows: [
       ['Distinct outcomes of flight-booking conversations', 'AirDialogue', 361822, 'operator pipeline', 361822, 192],
@@ -181,7 +173,7 @@
   var markGroup = choices($('groups'), groups.map(function (g) { return g.name; }), draw);
   draw(0); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
 
-  /* 5. Growing the probe for COMPLAINT on the worked example, after the photo calls */
+  /* 4. Growing the probe for COMPLAINT on the worked example, after the photo calls */
   var revs = [['“Band cracked on day two”', 'P1', '$250', ['', '', '']], ['“Keeps perfect time”', 'P3', '$300', ['', '', 'P3 is fine']],
     ['“Handle came off”', 'P2', '$80', ['', 'under $100', 'under $100']], ['“Battery died early”', 'P3', '$300', ['', '', 'P3 is fine']]];
   var cells = revs.map(function (r) {

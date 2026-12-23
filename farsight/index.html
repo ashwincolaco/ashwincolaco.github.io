@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="farsight.css">
-<noscript><style>#demo, #probe .tabs, #ptab, #psay, .pixels canvas, #groups, .chart, #copy, .top a[href="#demo"] { display: none; } .build:not(.even) { grid-template-columns: 1fr; }</style></noscript>
+<noscript><style>#demo, #probe .tabs, #ptab, #psay, #groups, .chart, #copy, .top a[href="#demo"] { display: none; } .build:not(.even) { grid-template-columns: 1fr; }</style></noscript>
 </head>
 <body>
 
@@ -96,18 +96,7 @@
 
 <section id="results">
   <div class="wrap">
-    <h2>192 calls for 361,822 conversations</h2>
-    <div class="pixels">
-      <canvas id="px" width="602" height="602" role="img" aria-label="A square of 361,822 grey pixels, one per conversation, with a small orange block of 192 pixels."></canvas>
-      <div>
-        <p class="ask">What outcomes appear in these flight-booking conversations?</p>
-        <p class="big"><b>361,822</b><span><i class="k grey"></i>conversations, one pixel each</span></p>
-        <p class="big f"><b>192</b><span><i class="k on"></i>read by the model with Farsight</span></p>
-        <p class="note">Once every possible outcome has been seen, no other conversation can add to the list.</p>
-      </div>
-    </div>
-
-    <h2 class="next">Model calls on real workloads</h2>
+    <h2>Model calls on real workloads</h2>
     <div class="tabs" id="groups" role="group" aria-label="Kind of query"></div>
     <div class="card chart">
       <ul class="legend"><li><i class="d a"></i>every cell</li><li><i class="d r"></i>other system</li><li><i class="d f"></i><b>Farsight</b></li><li class="ax">cells filled, log scale</li></ul>
