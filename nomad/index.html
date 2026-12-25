@@ -3,7 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="NOMAD: model cascades with provable per-class quality. NeurIPS 2026." />
+    <meta name="description" content="NOMAD is a model cascade that exits on the predicted class, so cheap models cut inference cost without quietly failing on rare classes. NeurIPS 2026." />
+    <link rel="canonical" href="https://ashwincolaco.github.io/nomad/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="NOMAD: model cascades with provable per-class quality" />
+    <meta property="og:description" content="NOMAD is a model cascade that exits on the predicted class, so cheap models cut inference cost without quietly failing on rare classes. NeurIPS 2026." />
+    <meta property="og:url" content="https://ashwincolaco.github.io/nomad/" />
+    <meta name="citation_title" content="Model cascades with provable per-class quality" />
+    <meta name="citation_author" content="Colaco, Ashwin Gerard" />
+    <meta name="citation_author" content="Mehrotra, Sharad" />
+    <meta name="citation_author" content="De Lucia, Michael" />
+    <meta name="citation_author" content="Hamlen, Kevin" />
+    <meta name="citation_author" content="Kantarcioglu, Murat" />
+    <meta name="citation_author" content="Khan, Latifur" />
+    <meta name="citation_author" content="Swami, Ananthram" />
+    <meta name="citation_author" content="Thuraisingham, Bhavani" />
+    <meta name="citation_author" content="Jain, Unnat" />
+    <meta name="citation_publication_date" content="2026" />
+    <meta name="citation_conference_title" content="Conference on Neural Information Processing Systems (NeurIPS)" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
@@ -12,6 +29,7 @@
     <link rel="stylesheet" crossorigin href="./assets/index-Bg3MTZGj.css">
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Static copy of the hero and abstract for crawlers and no-JS readers; the app replaces it on load. Keep in step with the bundle. -->
+    <div id="root"><nav class="nav"><a href="#" class="nav-brand"><span class="dot"></span>NOMAD</a><div class="nav-links"><a href="#abstract"><span class="nav-l">Abstract</span></a><a href="#demo"><span class="nav-l">Demo</span></a><a href="#pareto"><span class="nav-l">Cost and quality</span></a><a href="#atlas"><span class="nav-l">Datasets</span></a><a href="#safety"><span class="nav-l">Algorithm</span></a><a href="#bibtex"><span class="nav-l">Cite</span></a></div></nav><header class="hero"><div class="hero-inner"><div class="hero-text"><div class="hero-venue">NeurIPS 2026</div><h1 class="hero-title">Model cascades with provable per-class quality</h1><div class="hero-authors"><span>Ashwin Gerard Colaço<sup>1</sup>, </span><span>Sharad Mehrotra<sup>1</sup>, </span><span>Michael De Lucia<sup>2</sup>, </span><span>Kevin Hamlen<sup>3</sup>, </span><span>Murat Kantarcioglu<sup>4</sup>, </span><span>Latifur Khan<sup>3</sup>, </span><span>Ananthram Swami<sup>2</sup>, </span><span>Bhavani Thuraisingham<sup>3</sup>, </span><span>Unnat Jain<sup>1</sup></span></div><div class="hero-affil"><sup>1</sup>University of California, Irvine  <sup>2</sup>Army Research Laboratory  <sup>3</sup>University of Texas at Dallas  <sup>4</sup>Virginia Tech</div><p class="hero-blurb">A model cascade runs a cheap model first and calls a more expensive model only when the cheap one seems unsure. Confidence is a poor guide on rare and fine-grained classes, where a cheap model can be confident and wrong. <strong>NOMAD</strong> lets each model end the cascade only on the classes it is reliable on. Among 11 baselines, it is the only method with no per-class quality violations on all 16 datasets we tested.</p><div class="hero-actions"><a class="btn btn-primary" href="https://neurips.cc/virtual/2026/loc/atlanta/poster/148492" target="_blank" rel="noopener">Paper</a><a class="btn" href="https://arxiv.org/abs/2511.00290" target="_blank" rel="noopener">arXiv (earlier version)</a><a class="btn" href="https://github.com/ucisharadlab/nomad_neurips_code" target="_blank" rel="noopener">Code</a><a class="btn" href="#bibtex">BibTeX</a></div></div></div></header><section class="section section-abstract" id="abstract"><div class="container container-prose"><h2 class="h2-section">Abstract</h2><p>Model cascades reduce inference cost by sending each input through cheap models first and escalating to expensive ones only when needed. Existing exit rules, such as confidence thresholds, learned scorers, and agreement signals, optimize aggregate quality. A cheap model that is systematically unreliable on a rare or fine-grained class can therefore degrade that class unnoticed, even when it is confident.</p><p>We introduce <strong>NOMAD</strong>, whose central idea is that the predicted class label, not the confidence score alone, is the right signal for deciding when a cascade exits. For each model, NOMAD uses held-out data to find the classes on which it loses at most a small, user-chosen fraction of the quality of a role model, typically the most accurate model available. A chain-safety check certifies, under stated conditions, that a sequence of models preserves per-class quality end to end. A greedy selector routes each input through a cheap certified sequence, at an expected cost at most four times that of the best fixed ordering under deterministic exits.</p><p>On 16 tabular, vision, and text datasets, including cascades of large language models, NOMAD achieves a geometric-mean speedup of 4× and up to 42× over the role model. It is the only method among 11 baselines that stays within this fraction on every class of every dataset.</p></div></section></div>
   </body>
 </html>
